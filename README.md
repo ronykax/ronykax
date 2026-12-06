@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img src="assets/header-light.svg" alt="rony kati, indie builder. apps, agents, design." width="584">
+  <img src="assets/header-light.svg" alt="heyo. apps, agents, design." width="584">
 </picture>
 
 <br>

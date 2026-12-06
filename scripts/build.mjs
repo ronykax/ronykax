@@ -10,9 +10,9 @@ const font = opentype.loadSync(`${root}scripts/GeistPixel.ttf`);
 // Geist Pixel draws on a 38-unit grid (1000 units per em). Sizes are given
 // in px per font cell, so every pixel of the font lands on the screen grid.
 const CELL_UNITS = 38;
-const BIG = 4; // px per cell: name
+const BIG = 4; // px per cell: headline
 const ICON = 6; // px per cell: icons (12-cell canvas, 72px)
-const SMALL = 2; // px per cell: tagline and labels
+const SMALL = 2; // px per cell: labels
 const GAP = 3 * ICON; // between an icon's live area and its label
 
 const THEMES = {
@@ -24,7 +24,7 @@ const THEMES = {
 const COLORS = {
   window: { light: "#2563eb", dark: "#60a5fa" }, // blue
   robot: { light: "#ea580c", dark: "#fb923c" }, // orange
-  pencil: { light: "#db2777", dark: "#f472b6" }, // pink
+  nib: { light: "#db2777", dark: "#f472b6" }, // pink
   envelope: { light: "#16a34a", dark: "#4ade80" }, // green
 };
 
@@ -41,26 +41,26 @@ const svg = (w, h, body, label) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${body}</svg>\n`;
 
 // cap height is 19 cells, x-height 14, descender 6
+const HEADLINE = "heyo";
+
 const header = (t) => {
-  const nameBase = 19 * BIG;
-  const tagBase = nameBase + 6 * BIG + 22 * SMALL;
-  const rowTop = tagBase + 14 * SMALL + 18 * SMALL;
+  const headBase = 19 * BIG;
+  const rowTop = headBase + 14 * BIG;
   const iconSize = 12 * ICON;
   const labelBase = rowTop + iconSize / 2 + 7 * SMALL; // x-height centered on the icon
   let x = 0; // left edge of the current icon's live area
   let row = "";
-  for (const [name, label] of [["window", "apps"], ["robot", "agents"], ["pencil", "design"]]) {
+  for (const [name, label] of [["window", "apps"], ["robot", "agents"], ["nib", "design"]]) {
     row += icon(name, x - ICON, rowTop, ICON, t.mode); // icons keep one free cell on each side
     x += 10 * ICON + GAP;
     row += text(label, x - 2 * SMALL, labelBase, SMALL, t.muted);
     x += Math.ceil(textWidth(label, SMALL)) + 8 * ICON;
   }
-  const width = Math.max(x - 8 * ICON, Math.ceil(textWidth("rony kati", BIG)));
+  const width = Math.max(x - 8 * ICON, Math.ceil(textWidth(HEADLINE, BIG)));
   return svg(width, rowTop + iconSize,
-    text("rony kati", -2 * BIG, nameBase, BIG, t.fg) +
-    text("indie builder", -2 * SMALL, tagBase, SMALL, t.muted) +
+    text(HEADLINE, -2 * BIG, headBase, BIG, t.fg) +
     row,
-    "rony kati, indie builder. apps, agents, design.");
+    `${HEADLINE}. apps, agents, design.`);
 };
 
 const email = (t) => {
