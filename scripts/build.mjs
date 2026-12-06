@@ -45,7 +45,7 @@ const HEADLINE = "heyo";
 
 const header = (t) => {
   const headBase = 19 * BIG;
-  const rowTop = headBase + 14 * BIG;
+  const rowTop = headBase + 8 * BIG; // baseline to icon live area: 38px
   const iconSize = 12 * ICON;
   const labelBase = rowTop + iconSize / 2 + 7 * SMALL; // x-height centered on the icon
   let x = 0; // left edge of the current icon's live area
@@ -63,13 +63,17 @@ const header = (t) => {
     `${HEADLINE}. apps, agents, design.`);
 };
 
+// GitHub leaves about 9px between the two images. The top padding makes the
+// gap between the icon row and the email row match the gap under the headline.
+const EMAIL_PAD = ICON;
+
 const email = (t) => {
   const iconSize = 12 * ICON;
-  const base = iconSize / 2 + 7 * SMALL;
+  const base = EMAIL_PAD + iconSize / 2 + 7 * SMALL;
   const label = "biz@ronykax.com";
   const x = 10 * ICON + GAP;
-  return svg(x + Math.ceil(textWidth(label, SMALL)), iconSize,
-    icon("envelope", -ICON, 0, ICON, t.mode) + text(label, x - 2 * SMALL, base, SMALL, t.fg),
+  return svg(x + Math.ceil(textWidth(label, SMALL)), EMAIL_PAD + iconSize,
+    icon("envelope", -ICON, EMAIL_PAD, ICON, t.mode) + text(label, x - 2 * SMALL, base, SMALL, t.fg),
     "email biz@ronykax.com");
 };
 
