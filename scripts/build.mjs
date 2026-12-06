@@ -63,9 +63,9 @@ const header = (t) => {
     `${HEADLINE}. apps, agents, design.`);
 };
 
-// GitHub leaves about 9px between the two images. The top padding makes the
+// GitHub leaves no space between the two images. The top padding makes the
 // gap between the icon row and the email row match the gap under the headline.
-const EMAIL_PAD = ICON;
+const EMAIL_PAD = 14;
 
 const email = (t) => {
   const iconSize = 12 * ICON;
@@ -84,3 +84,12 @@ for (const [mode, colors] of Object.entries(THEMES)) {
 }
 for (const [name, art] of Object.entries(ICONS)) fs.writeFileSync(`${root}icons/${name}.svg`, iconSvg(art));
 console.log("built assets/ and icons/");
+
+// GitHub and browsers cache images for a few minutes. A version query that
+// changes with the image contents makes them load the new images at once.
+import { createHash } from "node:crypto";
+const version = createHash("sha1")
+  .update(fs.readdirSync(`${root}assets`).sort().map((f) => fs.readFileSync(`${root}assets/${f}`)).join(""))
+  .digest("hex").slice(0, 7);
+const readme = `${root}README.md`;
+fs.writeFileSync(readme, fs.readFileSync(readme, "utf8").replace(/\.svg(\?v=[0-9a-f]+)?"/g, `.svg?v=${version}"`));
